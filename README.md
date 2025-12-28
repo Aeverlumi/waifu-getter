@@ -18,9 +18,46 @@
 git clone https://github.com/Aeverlumi/waifu-getter.git
 cd waifu-getter
 
-# 安装依赖
+# 安装依赖（推荐）
 pip install -r requirements.txt
 ```
+
+### waifuc 安装方式与可选 extras
+
+本项目依赖的核心库是 [waifuc](https://github.com/deepghs/waifuc)。
+`requirements.txt` 默认使用 **基础版** 安装方式：
+
+```bash
+pip install git+https://github.com/deepghs/waifuc.git@main#egg=waifuc
+```
+
+如果你有额外需求，可以按 waifuc 提供的 extras 进行安装：
+
+- **基础版（默认）**：仅图片、标签等核心功能
+  ```bash
+  pip install git+https://github.com/deepghs/waifuc.git@main#egg=waifuc
+  ```
+
+- **GPU 版**：在可用 CUDA 的环境下，加速打标等算力相关操作
+  ```bash
+  pip install git+https://github.com/deepghs/waifuc.git@main#egg=waifuc[gpu]
+  ```
+
+- **视频版**：启用视频处理 / 拆帧支持
+  ```bash
+  pip install git+https://github.com/deepghs/waifuc.git@main#egg=waifuc[video]
+  ```
+
+- **GPU + 视频**：同时启用 GPU 加速与视频支持（适合本地高性能环境）
+  ```bash
+  pip install git+https://github.com/deepghs/waifuc.git@main#egg=waifuc[gpu,video]
+  ```
+
+> 注意：
+> - extras 不是强制要求，`pip install -r requirements.txt` 只安装基础版，以提高安装成功率。
+> - 如果你只需要图片，基础版已经足够；
+> - 如果需要视频模式，请至少安装 `waifuc[video]` 或额外执行 `pip install av`；
+> - GPU 相关依赖可能需要正确的 CUDA / 驱动环境，请根据 waifuc 官方文档配置。
 
 ## 使用方法
 

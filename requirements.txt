@@ -1,0 +1,16 @@
+# Waifu-Getter 依赖
+
+# 核心爬取库
+waifuc>=0.1.0
+
+# GUI 界面
+customtkinter>=5.0.0
+Pillow>=9.0.0
+
+# 图像处理和打标（可选，用于 WD14 打标）
+# imgutils>=0.1.0
+
+# 其他依赖（waifuc 会自动安装）
+# httpx
+# tqdm
+# hbutils

@@ -1,0 +1,38 @@
+{
+  "_说明": "Waifu-Getter 配置文件示例",
+  
+  "source_mode": "download",
+  "data_source": "Danbooru",
+  
+  "character_tag": "hatsune_miku",
+  "character_list": "ellen_joe | 7495\nbelle_(zenless_zone_zero) | 6118\nellen_joe solo",
+  "_character_list说明": "批量角色列表，支持: 1)管道分隔带数量 2)纯换行 3)空格分隔多tag(仅Danbooru)",
+  
+  "base_output_dir": "./output",
+  "max_images": 200,
+  
+  "min_size": 800,
+  "mode_convert": true,
+  "no_monochrome": true,
+  "class_filter": true,
+  "filter_similar": true,
+  "enable_ccip": true,
+  "enable_person_split": false,
+  "enable_mirror": false,
+  "random_filename": true,
+  "save_format": ".jpg",
+  
+  "use_wd14_tagging": false,
+  "tagging_model": "wd14_v3_swinv2",
+  "general_threshold": 0.35,
+  "character_threshold": 0.85,
+  "remove_underline": true,
+  "escape_tag": true,
+  
+  "crawl_delay": 0.0,
+  "rating_filter": "all",
+  
+  "danbooru_username": "",
+  "danbooru_api_key": "",
+  "pixiv_token": ""
+}

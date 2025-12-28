@@ -19,15 +19,14 @@ Waifu-Getter 启动脚本
 import sys
 import os
 
-# 确保能找到 waifu_getter 包
+# 确保能找到当前目录的模块（支持扁平结构）
 script_dir = os.path.dirname(os.path.abspath(__file__))
-parent_dir = os.path.dirname(script_dir)
-if parent_dir not in sys.path:
-    sys.path.insert(0, parent_dir)
+if script_dir not in sys.path:
+    sys.path.insert(0, script_dir)
 
 
 def main():
-    from waifu_getter.config import parse_cli_args, load_config, DEFAULT_CONFIG
+    from config import parse_cli_args, load_config, DEFAULT_CONFIG
     
     cli_config = parse_cli_args()
     
@@ -48,7 +47,7 @@ def main():
     # 启动 GUI
     if cli_config.get('_gui_mode'):
         try:
-            from waifu_getter.gui import WaifuGetterApp
+            from gui import WaifuGetterApp
             app = WaifuGetterApp()
             app.mainloop()
         except ImportError as e:
@@ -58,7 +57,7 @@ def main():
         return
     
     # 命令行模式
-    from waifu_getter.core import run_crawl
+    from core import run_crawl
     
     config = DEFAULT_CONFIG.copy()
     config.update(load_config())

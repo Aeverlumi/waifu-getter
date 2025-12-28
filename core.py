@@ -659,8 +659,8 @@ def _process_tags(output_dir: str, config: Dict[str, Any],
     escape_tag = config.get('escape_tag', True)
     
     try:
-        # 使用包内的 clean_meta_tags 模块，支持独立的 waifu_getter 目录
-        from .clean_meta_tags import clean_folder, add_tag_to_folder
+        # 使用同目录的 clean_meta_tags 模块（支持扁平结构）
+        from clean_meta_tags import clean_folder, add_tag_to_folder
         
         if auto_clean_meta:
             log("  - 清理冗余 meta 标签...")

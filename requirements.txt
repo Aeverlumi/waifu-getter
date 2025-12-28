@@ -1,16 +1,16 @@
-# Waifu-Getter 依赖
+# Waifu-Getter dependencies
 
-# 核心爬取库
-waifuc>=0.1.0
+# Core crawler library (installed from GitHub, requires access to github.com)
+git+https://github.com/deepghs/waifuc.git@main#egg=waifuc
 
-# GUI 界面
+# GUI
 customtkinter>=5.0.0
 Pillow>=9.0.0
 
-# 图像处理和打标（可选，用于 WD14 打标）
+# Image tagging and processing (optional, used for WD14 tagging)
 # imgutils>=0.1.0
 
-# 其他依赖（waifuc 会自动安装）
+# Other dependencies (installed automatically via waifuc)
 # httpx
 # tqdm
 # hbutils
